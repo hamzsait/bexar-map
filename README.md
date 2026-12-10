@@ -50,6 +50,7 @@ Three tools, shown as tabs. Choose which appear with `data-mode` on the embed di
 | `SAISD/saisd.js` | The widget (embeddable: `<div id="saisd-root"></div><script src="https://hamzsait.github.io/bexar-map/SAISD/saisd.js"></script>`; optional `data-year`, `data-title`, `data-header="off"`) |
 | `SAISD/saisd-data.json` | Results + precinct shapes, built by `python3 scripts/build-saisd.py` |
 | `SAISD/saisd-rolloff.json` | Data for the "How many voters skip the school board race?" chart under the map. It's the share of ballots left blank for mayor, city council and SAISD trustee in SAISD precincts, per election. Rebuild with `scripts/saisd-rolloff/parse_contests.py` → `build_rolloff.py` → `export_json.py` (same cached county reports) |
+| `SAISD/saisd-finance.json` | Data for the "Who's funding SAISD trustee campaigns?" section at the bottom: itemized contributions per candidate, split into PACs vs individuals/other, by half-year, with each candidate's biggest donors and the reports SAISD never posted. Built by `uv run python -m saisd_finance.export_web SAISD/saisd-data.json SAISD/saisd-finance.json` in the separate `saisd_finance` project (which downloads and transcribes the PDF reports from saisd.net). Donor names and amounts only, no addresses |
 
 Sources and caveats:
 
@@ -64,6 +65,7 @@ Sources and caveats:
 - **District outlines** are the union of the precincts that voted in each race, because SAISD doesn't publish its trustee districts as GIS data. They're approximate where a precinct is split between districts.
 - **Independent check (Oct 2026):** a separate parse of all five official reports matched every precinct row in all 15 races, and every race total matched the county's official summaries.
 - **SAISD boundary:** Census TIGERweb.
+- **Campaign money:** SAISD trustee candidates file campaign finance reports (Texas Form C/OH) with the district, not the Texas Ethics Commission, and SAISD posts them only as PDFs. All 184 posted reports (2014–2026) were transcribed and double-checked. Charted amounts are itemized contributions by gift date; unitemized small gifts appear only as cover-sheet lump sums and aren't charted. Amended reports replace originals. 45 reports were never posted, including every May 2019 pre-election report, so those campaigns are undercounted and the page marks them.
 
 ## Embed in Squarespace
 

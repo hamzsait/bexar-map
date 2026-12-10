@@ -102,6 +102,68 @@
     "#sd-rolloff th { font-weight:700; border-bottom:2px solid " + INK + "; }",
     "#sd-rolloff th:first-child, #sd-rolloff td:first-child { text-align:left; }",
     "#sd-rolloff tr.pooled td { font-weight:700; }",
+    // campaign money section (roles: --sd-pac PACs & committees, --sd-ind individuals/businesses/other)
+    "#sd-fin { --sd-pac:#6a4ce2; --sd-ind:#eb6834; background:#fff; color:" + INK + "; border-radius:14px; padding:16px 16px 12px; margin:12px 0 0; }",
+    "#sd-fin:empty { display:none; }",
+    "#sd-fin h3 { margin:0; font-size:19px; font-weight:800; line-height:1.2; color:" + INK + "; text-transform:none; letter-spacing:0; }",
+    "#sd-fin h4 { margin:0; font-size:16px; font-weight:800; line-height:1.25; color:" + INK + "; text-transform:none; letter-spacing:0; }",
+    "#sd-fin .sd-f-sub { font-size:13.5px; color:" + MUTED + "; margin:3px 0 10px; }",
+    "#sd-fin .sd-f-tabs { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px; }",
+    "#sd-fin .sd-f-tab { margin:0; -webkit-appearance:none; appearance:none; font-family:inherit; font-size:13px; font-weight:600; text-transform:none; letter-spacing:0; line-height:1.2; padding:6px 14px; border-radius:999px; background:#fff; color:" + INK + "; border:2px solid " + INK + "; cursor:pointer; }",
+    "#sd-fin .sd-f-tab:hover { background:#fdeceb; } #sd-fin .sd-f-tab.active { background:" + INK + "; color:#fff; }",
+    "#sd-fin .sd-f-legend { display:flex; flex-wrap:wrap; gap:6px 16px; font-size:13px; margin:0 0 8px; }",
+    "#sd-fin .sd-f-legend span { display:inline-flex; align-items:center; gap:6px; }",
+    "#sd-fin .sd-f-legend i { width:12px; height:12px; border-radius:3px; display:inline-block; }",
+    "#sd-fin .sd-f-legend i.miss { background:repeating-linear-gradient(135deg,#bdbdbd 0 2px,#fff 2px 5px); border:1px solid #bdbdbd; }",
+    "#sd-fin .sd-f-race { margin:10px 0 0; }",
+    "#sd-fin .sd-f-kicker { font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:" + RED_DARK + "; margin:0 0 2px; }",
+    "#sd-fin .sd-f-row { display:flex; align-items:center; gap:10px; width:100%; margin:0; padding:5px 6px; border:0; border-radius:8px; background:none; color:" + INK + "; font-family:inherit; font-size:14px; font-weight:400; text-transform:none; letter-spacing:0; line-height:1.25; text-align:left; cursor:pointer; -webkit-appearance:none; appearance:none; }",
+    "#sd-fin .sd-f-row:hover, #sd-fin .sd-f-row:focus-visible { background:#f4f4f4; outline:none; }",
+    "#sd-fin .sd-f-row.sel { background:#fdeceb; box-shadow:inset 3px 0 0 " + RED + "; }",
+    "#sd-fin .sd-f-row[disabled] { cursor:default; background:none; box-shadow:none; }",
+    "#sd-fin .sd-f-name { flex:0 0 34%; min-width:0; overflow-wrap:anywhere; }",
+    "#sd-fin .sd-f-name small { display:inline-block; color:" + MUTED + "; font-size:12px; margin-left:4px; white-space:nowrap; }",
+    "#sd-fin .sd-f-track { flex:1 1 auto; display:flex; height:14px; min-width:0; }",
+    "#sd-fin .sd-f-track span { display:block; height:100%; }",
+    "#sd-fin .sd-f-track span + span { margin-left:2px; }",
+    "#sd-fin .sd-f-track span:last-child { border-radius:0 4px 4px 0; }",
+    "#sd-fin .sd-f-val { flex:0 0 auto; min-width:76px; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:700; }",
+    "#sd-fin .sd-f-val small { display:block; font-weight:400; font-size:11.5px; color:" + MUTED + "; }",
+    "#sd-fin .sd-f-none { font-size:12.5px; color:" + MUTED + "; font-style:italic; flex:1 1 auto; }",
+    "#sd-fin .sd-f-detail { border-top:2px solid " + INK + "; margin:14px 0 0; padding:12px 0 0; }",
+    "#sd-fin .sd-f-stats { font-size:13.5px; color:" + MUTED + "; margin:3px 0 8px; }",
+    "#sd-fin .sd-f-stats b { color:" + INK + "; }",
+    "#sd-fin .sd-f-plot { position:relative; }",
+    "#sd-fin svg { display:block; width:100%; height:auto; overflow:visible; }",
+    "#sd-fin svg text { font-family:inherit; fill:" + MUTED + "; }",
+    "#sd-fin svg .sd-f-yr { fill:" + INK + "; font-weight:600; }",
+    "#sd-fin svg .sd-f-el { fill:" + INK + "; font-weight:700; }",
+    "#sd-fin svg .sd-f-grp .sd-f-band { fill:transparent; }",
+    "#sd-fin svg .sd-f-grp:hover .sd-f-band, #sd-fin svg .sd-f-grp:focus .sd-f-band { fill:rgba(0,0,0,.05); }",
+    "#sd-fin svg .sd-f-grp:focus { outline:none; }",
+    "#sd-fin .sd-f-tip { position:absolute; z-index:5; pointer-events:none; background:#fff; color:" + INK + "; border:2px solid " + INK + "; border-radius:10px; padding:8px 10px; font-size:12.5px; line-height:1.45; box-shadow:0 4px 12px rgba(0,0,0,.2); min-width:210px; max-width:280px; }",
+    "#sd-fin .sd-f-tip[hidden] { display:none; }",
+    "#sd-fin .sd-f-tip .r { display:flex; align-items:center; gap:6px; }",
+    "#sd-fin .sd-f-tip .r i { width:10px; height:10px; border-radius:2px; flex:0 0 10px; }",
+    "#sd-fin .sd-f-tip .r b { margin-left:auto; padding-left:12px; font-variant-numeric:tabular-nums; }",
+    "#sd-fin .sd-f-tip .d { color:" + MUTED + "; margin-top:4px; }",
+    "#sd-fin .sd-f-top { margin:10px 0 0; font-size:13.5px; }",
+    "#sd-fin .sd-f-top ol { margin:4px 0 0; padding:0 0 0 20px; }",
+    "#sd-fin .sd-f-top li { margin:2px 0; }",
+    "#sd-fin .sd-f-top li b { font-variant-numeric:tabular-nums; }",
+    "#sd-fin .sd-f-pac { display:inline-block; font-size:10.5px; font-weight:700; letter-spacing:.04em; color:#fff; background:var(--sd-pac); border-radius:4px; padding:0 5px; margin-left:5px; vertical-align:1px; }",
+    "#sd-fin .sd-f-note { font-size:12.5px; color:" + MUTED + "; margin:8px 0 0; }",
+    "#sd-fin .sd-f-toggle { margin:8px 0 0; -webkit-appearance:none; appearance:none; font-family:inherit; font-size:13px; font-weight:600; text-transform:none; letter-spacing:0; line-height:1.2; padding:6px 14px; border-radius:999px; background:#fff; color:" + INK + "; border:2px solid " + INK + "; cursor:pointer; }",
+    "#sd-fin .sd-f-toggle:hover { background:#fdeceb; }",
+    "#sd-fin .sd-f-tablewrap { overflow-x:auto; margin-top:10px; }",
+    "#sd-fin table { border-collapse:collapse; width:100%; font-size:13px; font-variant-numeric:tabular-nums; }",
+    "#sd-fin th, #sd-fin td { padding:5px 8px; text-align:right; border-bottom:1px solid #e5e5e5; white-space:nowrap; background:none; color:" + INK + "; }",
+    "#sd-fin th { font-weight:700; border-bottom:2px solid " + INK + "; }",
+    "#sd-fin th:first-child, #sd-fin td:first-child { text-align:left; }",
+    "@media (max-width:520px) {",
+    "  #sd-fin .sd-f-name { flex-basis:40%; font-size:13px; }",
+    "  #sd-fin .sd-f-val { min-width:64px; font-size:13px; }",
+    "}",
     "@media (max-width:520px) {",
     "  #sd-wrap { padding:14px; border-radius:16px; }",
     "  #sd-wrap .sd-title { font-size:19px; }",
@@ -120,7 +182,7 @@
   root.innerHTML = '<div id="sd-wrap">' + header +
     '<div class="sd-row" role="tablist" aria-label="Election year"><span class="sd-label">Year</span><span id="sd-years" style="display:contents"></span></div>' +
     '<div class="sd-row" role="tablist" aria-label="Race"><span class="sd-label">Race</span><span id="sd-races" style="display:contents"></span></div>' +
-    '<div id="sd-card" role="status" aria-live="polite">Loading results&hellip;</div><div id="sd-map"></div><div id="sd-rolloff"></div></div>';
+    '<div id="sd-card" role="status" aria-live="polite">Loading results&hellip;</div><div id="sd-map"></div><div id="sd-rolloff"></div><div id="sd-fin"></div></div>';
 
   function loadLeaflet(cb) {
     if (!document.querySelector('link[href="' + LEAFLET_CSS.href + '"]')) {
@@ -451,6 +513,243 @@ function start() {
     }).catch(function (e) { console.error("SAISD drop-off chart:", e); box.innerHTML = ""; });
   }
   rolloff();
+
+  // ---- Campaign money: itemized contributions per candidate, by race and over time ----
+  // Independent of the map. Data: saisd-finance.json (saisd_finance repo: export_web.py).
+  function finance() {
+    var box = document.getElementById("sd-fin");
+    var SRC = [["pac", "PACs &amp; political committees", "--sd-pac"], ["other", "Individuals, businesses &amp; other", "--sd-ind"]];
+    function money(n) { return "$" + Math.round(n).toLocaleString(); }
+    function short(n) { return n >= 1000 ? "$" + (n / 1000).toFixed(n >= 10000 || n % 1000 === 0 ? 0 : 1) + "k" : "$" + Math.round(n); }
+    function half(b) { return (b[1] === 1 ? "Jan&ndash;Jun " : "Jul&ndash;Dec ") + b[0]; }
+
+    fetch(here("saisd-finance.json")).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (D) {
+      var byId = {}; D.candidates.forEach(function (c) { byId[c.id] = c; });
+      var view = "all", sel = D.candidates[0].id;
+      // which ballots each filer appeared on (from the election results)
+      var ran = {};
+      D.elections.forEach(function (e) {
+        e.races.forEach(function (rc) {
+          rc.candidates.forEach(function (p) { if (p.id) (ran[p.id] = ran[p.id] || []).push({ year: e.year, won: p.won, district: rc.district }); });
+        });
+      });
+      // half-year bins of the run-up to a May election: Jul two years before through Jun of the election year
+      function windowBins(y) {
+        var out = {};
+        D.bins.forEach(function (b, i) { if ((b[0] === y - 2 && b[1] === 2) || b[0] === y - 1 || (b[0] === y && b[1] === 1)) out[i] = 1; });
+        return out;
+      }
+      function sumBins(c, bins) {
+        var s = { pac: 0, other: 0, n: 0, reported: false, missing: false };
+        c.series.forEach(function (p) { if (bins[p[0]]) { s.pac += p[1]; s.other += p[2]; s.n += p[3]; s.reported = true; } });
+        c.missing.forEach(function (i) { if (bins[i]) s.missing = true; });
+        return s;
+      }
+
+      var years = D.elections.map(function (e) { return e.year; });
+      box.innerHTML =
+        "<h3>Who&rsquo;s funding SAISD trustee campaigns?</h3>" +
+        '<div class="sd-f-sub">Contributions listed on the campaign finance reports candidates filed with SAISD, ' + half(D.bins[0]).replace(/^Jul&ndash;Dec /, "July ") +
+        " &ndash; " + half(D.bins[D.bins.length - 1]).replace(/^Jan&ndash;Jun /, "June ") + '. Pick a candidate to see their money over time.</div>' +
+        '<div class="sd-f-tabs" role="tablist" aria-label="Campaign money view"><button type="button" class="sd-f-tab" role="tab" data-v="all">All candidates</button>' +
+        years.map(function (y) { return '<button type="button" class="sd-f-tab" role="tab" data-v="' + y + '">' + y + " races</button>"; }).join("") + "</div>" +
+        '<div class="sd-f-legend">' + SRC.map(function (s) { return '<span><i style="background:var(' + s[2] + ')"></i>' + s[1] + "</span>"; }).join("") + "</div>" +
+        '<div class="sd-f-rank"></div>' +
+        '<div class="sd-f-detail"><h4></h4><div class="sd-f-stats"></div>' +
+        '<div class="sd-f-legend">' + SRC.map(function (s) { return '<span><i style="background:var(' + s[2] + ')"></i>' + s[1] + "</span>"; }).join("") +
+        '<span><i class="miss"></i>Report not posted by SAISD</span></div>' +
+        '<div class="sd-f-plot"><div class="sd-f-svg"></div><div class="sd-f-tip" hidden></div></div>' +
+        '<div class="sd-f-top"></div>' +
+        '<button type="button" class="sd-f-toggle" aria-expanded="false">Show table</button><div class="sd-f-tablewrap" hidden></div></div>' +
+        '<div class="sd-f-note">Amounts are the itemized contributions (cash and in-kind) on each report, by the date of the gift. ' +
+        "Small gifts a filer didn&rsquo;t itemize appear only as a lump sum on the cover sheet and aren&rsquo;t charted. " +
+        "Amended reports replace the originals. &ldquo;PACs &amp; political committees&rdquo; covers groups such as the San Antonio Alliance PAC, San Antonio Kids First and Leadership for Educational Equity. " +
+        "Some reports were never posted on SAISD&rsquo;s site, including every May 2019 pre-election report, so those campaigns look smaller than they were. " +
+        'Source: <a href="https://www.saisd.net/page/campaign-finance-reports" target="_blank" rel="noopener" style="color:' + INK + '">SAISD campaign finance reports</a>, transcribed by hand and double-checked.</div>';
+
+      var rank = box.querySelector(".sd-f-rank");
+      Array.prototype.forEach.call(box.querySelectorAll(".sd-f-tab"), function (b) {
+        b.addEventListener("click", function () { var v = b.getAttribute("data-v"); setView(v === "all" ? "all" : parseInt(v, 10)); });
+      });
+
+      function bar(pac, other, max) {
+        var w = function (v) { return max ? (100 * v / max) : 0; };
+        return '<span class="sd-f-track">' + (pac > 0 ? '<span style="width:' + w(pac) + '%;background:var(--sd-pac)"></span>' : "") +
+          (other > 0 ? '<span style="width:' + w(other) + '%;background:var(--sd-ind)"></span>' : "") + "</span>";
+      }
+      function row(id, nameHtml, pac, other, max, valHtml) {
+        return '<button type="button" class="sd-f-row' + (id === sel ? " sel" : "") + '" data-id="' + id + '" aria-pressed="' + (id === sel) + '">' +
+          '<span class="sd-f-name">' + nameHtml + "</span>" + bar(pac, other, max) + '<span class="sd-f-val">' + valHtml + "</span></button>";
+      }
+
+      function setView(v) {
+        view = v;
+        Array.prototype.forEach.call(box.querySelectorAll(".sd-f-tab"), function (b) {
+          var on = b.getAttribute("data-v") === String(v);
+          b.classList.toggle("active", on); b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        var html = "", first = null;
+        if (v === "all") {
+          var withMoney = D.candidates.filter(function (c) { return c.total > 0; });
+          var max = withMoney[0].total;
+          first = withMoney[0].id;
+          html = withMoney.map(function (c) {
+            return row(c.id, esc(c.name) + "<small>D" + c.district + "</small>", c.pac, c.total - c.pac, max, money(c.total));
+          }).join("");
+          var zero = D.candidates.filter(function (c) { return c.total === 0 && c.posted > 0; }).map(function (c) { return esc(c.name); });
+          var none = D.candidates.filter(function (c) { return c.posted === 0; }).map(function (c) { return esc(c.name); });
+          html += '<div class="sd-f-note">Totals cover every report each candidate filed, July 2014 &ndash; June 2026, across all their campaigns.' +
+            (zero.length ? " Filed reports but listed no contributions: " + zero.join(", ") + "." : "") +
+            (none.length ? " Ran in 2019, but SAISD hasn&rsquo;t posted any of their reports: " + none.join(", ") + "." : "") + "</div>";
+        } else {
+          var el = D.elections.filter(function (e) { return e.year === v; })[0], bins = windowBins(v);
+          var sums = {}, max2 = 0;
+          el.races.forEach(function (rc) {
+            rc.candidates.forEach(function (p) {
+              if (!p.id) return;
+              var s = sums[p.id] = sumBins(byId[p.id], bins);
+              max2 = Math.max(max2, s.pac + s.other);
+            });
+          });
+          var dagger = false;
+          html = el.races.map(function (rc) {
+            return '<div class="sd-f-race"><div class="sd-f-kicker">District ' + rc.district + "</div>" + rc.candidates.map(function (p) {
+              var nm = (p.won ? "<strong>" + esc(p.name) + " &#10003;</strong>" : esc(p.name)) + "<small>" + fmt(p.votes) + " votes</small>";
+              if (!p.id) return '<button type="button" class="sd-f-row" disabled><span class="sd-f-name">' + nm + '</span><span class="sd-f-none">No reports on SAISD&rsquo;s site</span></button>';
+              var s = sums[p.id];
+              if (!first) first = p.id;
+              if (!s.reported) return row(p.id, nm, 0, 0, max2, "") .replace('<span class="sd-f-track"></span>', '<span class="sd-f-none">Reports not posted by SAISD</span>');
+              if (s.missing) dagger = true;
+              return row(p.id, nm, s.pac, s.other, max2, money(s.pac + s.other) + (s.missing ? "&dagger;" : ""));
+            }).join("") + "</div>";
+          }).join("");
+          html += '<div class="sd-f-note">Money raised July ' + (v - 2) + " &ndash; June " + v + ", the run-up to the May " + v + " election. &#10003; = winner." +
+            (dagger ? " &dagger; Some of this candidate&rsquo;s reports for the period were never posted, so the real total is higher." : "") +
+            (el.uncontested.length ? " District " + el.uncontested.join(" and ") + (el.uncontested.length > 1 ? " were" : " was") + " also up, unopposed." : "") + "</div>";
+        }
+        rank.innerHTML = html;
+        Array.prototype.forEach.call(rank.querySelectorAll(".sd-f-row:not([disabled])"), function (b) {
+          b.addEventListener("click", function () { select(b.getAttribute("data-id")); });
+        });
+        // keep the selected candidate if they're in this view, else the view's top row
+        if (!rank.querySelector('.sd-f-row[data-id="' + sel + '"]') && first) select(first); else select(sel);
+      }
+
+      function select(id) {
+        sel = id;
+        Array.prototype.forEach.call(rank.querySelectorAll(".sd-f-row"), function (b) {
+          var on = b.getAttribute("data-id") === id;
+          b.classList.toggle("sel", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        detail();
+      }
+
+      var plot = box.querySelector(".sd-f-plot"), svgBox = box.querySelector(".sd-f-svg"), tip = box.querySelector(".sd-f-tip");
+      function detail() {
+        var c = byId[sel];
+        box.querySelector(".sd-f-detail h4").innerHTML = esc(c.name) + ' <span style="font-weight:600;color:' + MUTED + '">&middot; District ' + c.district + "</span>";
+        var races = (ran[c.id] || []).map(function (r) { return (r.won ? "won " : "lost ") + r.year; });
+        box.querySelector(".sd-f-stats").innerHTML = c.posted
+          ? "<b>" + money(c.total) + "</b> raised in " + fmt(c.gifts) + " itemized gifts &middot; <b>" + Math.round(c.total ? 100 * c.pac / c.total : 0) + "%</b> from PACs" +
+            (c.inkind ? " &middot; " + money(c.inkind) + " in-kind" : "") + " &middot; " + c.posted + " report" + (c.posted === 1 ? "" : "s") + " posted" +
+            (c.missing_reports ? ", " + c.missing_reports + " missing" : "") + (races.length ? " &middot; " + races.join(", ") : "")
+          : "SAISD hasn&rsquo;t posted any of this candidate&rsquo;s reports." + (races.length ? " &middot; " + races.join(", ") : "");
+        draw();
+        var top = box.querySelector(".sd-f-top");
+        top.innerHTML = c.top.length ? "<strong>Biggest donors</strong> (all reports, gifts of $250 or more in total)<ol>" + c.top.map(function (t) {
+          return "<li>" + esc(t[0]) + (t[2] ? '<span class="sd-f-pac">PAC</span>' : "") + " &mdash; <b>" + money(t[1]) + "</b></li>";
+        }).join("") + "</ol>" : "";
+        var tw = box.querySelector(".sd-f-tablewrap");
+        tw.innerHTML = "<table><thead><tr><th>Period</th><th>PACs</th><th>Individuals &amp; other</th><th>Total</th><th>Gifts</th></tr></thead><tbody>" +
+          c.series.filter(function (p) { return p[3] > 0; }).map(function (p) {
+            return "<tr><td>" + half(D.bins[p[0]]) + "</td><td>" + money(p[1]) + "</td><td>" + money(p[2]) + "</td><td>" + money(p[1] + p[2]) + "</td><td>" + p[3] + "</td></tr>";
+          }).join("") + (c.missing.length ? '<tr><td colspan="5" style="text-align:left;color:' + MUTED + '">Not posted: reports covering ' + c.missing.map(function (i) { return half(D.bins[i]); }).join(", ") + "</td></tr>" : "") +
+          "</tbody></table>";
+      }
+
+      function draw() {
+        var c = byId[sel], n = D.bins.length;
+        var W = Math.max(280, Math.round(plot.clientWidth)), H = W < 520 ? 230 : 260;
+        var m = { t: 24, r: 6, b: 30, l: 46 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+        var peak = 0; c.series.forEach(function (p) { peak = Math.max(peak, p[1] + p[2]); });
+        var step = [500, 1000, 2500, 5000, 10000, 20000, 25000, 50000].filter(function (s) { return peak / s <= 4; })[0] || 100000;
+        var max = Math.max(step, Math.ceil(peak / step) * step), ticks = [];
+        for (var t = 0; t <= max; t += step) ticks.push(t);
+        var y = function (v) { return m.t + ih - ih * v / max; };
+        var gw = iw / n, bw = Math.max(4, Math.min(26, gw * 0.7)), fs = W < 520 ? 10.5 : 12;
+        var pts = {}; c.series.forEach(function (p) { pts[p[0]] = p; });
+        var miss = {}; c.missing.forEach(function (i) { miss[i] = 1; });
+        var out = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Money raised by ' + esc(c.name) + ' per half-year, split by PACs and individuals">' +
+          '<defs><pattern id="sd-f-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#fff"/><rect width="2" height="5" fill="#cfcfcf"/></pattern></defs>';
+        ticks.forEach(function (t) {
+          out += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="' + (t ? "#e8e8e8" : "#9a9a9a") + '" stroke-width="1"/>' +
+            '<text x="' + (m.l - 6) + '" y="' + (y(t) + 4) + '" text-anchor="end" font-size="' + fs + '">' + short(t) + "</text>";
+        });
+        // election markers for the races this candidate ran in (May = the Jan-Jun bin)
+        (ran[c.id] || []).forEach(function (r) {
+          var i = -1; D.bins.forEach(function (b, k) { if (b[0] === r.year && b[1] === 1) i = k; });
+          if (i < 0) return;
+          var x = m.l + gw * i + gw / 2;
+          out += '<line x1="' + x + '" x2="' + x + '" y1="' + (m.t - 6) + '" y2="' + y(0) + '" stroke="' + INK + '" stroke-width="1" stroke-dasharray="3 3" opacity=".55"/>' +
+            '<text class="sd-f-el" x="' + x + '" y="' + (m.t - 10) + '" text-anchor="' + (i > n - 3 ? "end" : i < 2 ? "start" : "middle") + '" font-size="' + fs + '">' + (r.won ? "Won " : "Lost ") + r.year + "</text>";
+        });
+        for (var i = 0; i < n; i++) {
+          var p = pts[i], x0 = m.l + gw * i + (gw - bw) / 2;
+          out += '<g class="sd-f-grp" tabindex="0" data-i="' + i + '"><rect class="sd-f-band" x="' + (m.l + gw * i) + '" y="' + m.t + '" width="' + gw + '" height="' + (ih + 2) + '" rx="3"/>';
+          if (miss[i] && !(p && p[3])) out += '<rect x="' + x0 + '" y="' + y(max * 0.35) + '" width="' + bw + '" height="' + (y(0) - y(max * 0.35)) + '" fill="url(#sd-f-hatch)" stroke="#bdbdbd" stroke-width="1"/>';
+          if (p && p[1] + p[2] > 0) {
+            var segs = [[p[1], "--sd-pac"], [p[2], "--sd-ind"]].filter(function (s) { return s[0] > 0; }), base = 0;
+            segs.forEach(function (s, k) {
+              var top = k === segs.length - 1;
+              var yb = y(base) - (k ? 2 : 0), yt = Math.min(yb - 1, y(base + s[0])), rad = top ? Math.min(4, bw / 2, yb - yt) : 0;
+              out += '<path d="M' + x0 + "," + yb + "V" + (yt + rad) + "Q" + x0 + "," + yt + " " + (x0 + rad) + "," + yt + "H" + (x0 + bw - rad) + "Q" + (x0 + bw) + "," + yt + " " + (x0 + bw) + "," + (yt + rad) + "V" + yb + 'Z" fill="var(' + s[1] + ')"/>';
+              base += s[0];
+            });
+          }
+          out += "</g>";
+          // year label centered under that year's bins (every other year on phones), tick at each year start
+          var b = D.bins[i], nb = D.bins[i + 1], pb = D.bins[i - 1];
+          if (b[1] === 1 && i > 0) out += '<line x1="' + (m.l + gw * i) + '" x2="' + (m.l + gw * i) + '" y1="' + y(0) + '" y2="' + (y(0) + 5) + '" stroke="#9a9a9a" stroke-width="1"/>';
+          if ((!pb || pb[0] !== b[0]) && (W >= 520 || b[0] % 2 === 0)) {
+            var span = nb && nb[0] === b[0] ? 2 : 1;
+            out += '<text class="sd-f-yr" x="' + (m.l + gw * (i + span / 2)) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="' + (fs + 0.5) + '">' + (span === 1 && W < 700 ? "&rsquo;" + String(b[0]).slice(2) : b[0]) + "</text>";
+          }
+        }
+        svgBox.innerHTML = out + "</svg>";
+        Array.prototype.forEach.call(svgBox.querySelectorAll(".sd-f-grp"), function (g) {
+          var i = +g.getAttribute("data-i"), p = pts[i];
+          function show() {
+            var h = "<strong>" + half(D.bins[i]) + "</strong>";
+            if (p && p[3]) {
+              h += SRC.map(function (s, k) { return '<div class="r"><i style="background:var(' + s[2] + ')"></i>' + s[1].replace(" &amp; political committees", "").replace(", businesses &amp; other", " &amp; other") + "<b>" + money(p[1 + k]) + "</b></div>"; }).join("") +
+                '<div class="r" style="border-top:1px solid #ddd;margin-top:3px;padding-top:3px">Total<b>' + money(p[1] + p[2]) + "</b></div>" +
+                '<div class="d">' + p[3] + " gift" + (p[3] === 1 ? "" : "s") + (p[4] ? " &middot; " + money(p[4]) + " in-kind" : "") + "</div>" +
+                (p[5].length ? '<div class="d">Top: ' + p[5].map(function (t) { return esc(t[0]) + " " + short(t[1]); }).join("; ") + "</div>" : "");
+            } else if (miss[i]) h += '<div class="d">SAISD didn&rsquo;t post this candidate&rsquo;s report for this period.</div>';
+            else if (p) h += '<div class="d">Reported no itemized contributions.</div>';
+            else h += '<div class="d">No report filed for this period.</div>';
+            tip.innerHTML = h; tip.hidden = false;
+            var gb = g.getBoundingClientRect(), pb = plot.getBoundingClientRect(), tw = tip.offsetWidth;
+            var right = gb.right - pb.left + 6, left = gb.left - pb.left - tw - 6;
+            tip.style.top = "0px";
+            tip.style.left = (right + tw <= pb.width ? right : left >= 0 ? left : Math.max(0, pb.width - tw)) + "px";
+          }
+          function hide() { tip.hidden = true; }
+          g.addEventListener("mouseenter", show); g.addEventListener("mouseleave", hide);
+          g.addEventListener("focus", show); g.addEventListener("blur", hide);
+          g.addEventListener("click", show);
+        });
+      }
+
+      var btn = box.querySelector(".sd-f-toggle"), tw = box.querySelector(".sd-f-tablewrap");
+      btn.addEventListener("click", function () {
+        tw.hidden = !tw.hidden; btn.textContent = tw.hidden ? "Show table" : "Hide table"; btn.setAttribute("aria-expanded", tw.hidden ? "false" : "true");
+      });
+      setView("all");
+      if (window.ResizeObserver) new ResizeObserver(function () { tip.hidden = true; draw(); }).observe(plot);
+    }).catch(function (e) { console.error("SAISD campaign money:", e); box.innerHTML = ""; });
+  }
+  finance();
 
   loadLeaflet(start);
 })();
