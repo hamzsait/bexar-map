@@ -41,6 +41,16 @@
     "#sd-wrap .sd-tab { margin:0; -webkit-appearance:none; appearance:none; text-transform:none; font-family:inherit; line-height:1.2; padding:9px 18px; border-radius:999px; font-size:14px; font-weight:600; letter-spacing:0; cursor:pointer; background:#fff; color:" + INK + "; border:2px solid " + INK + "; }",
     "#sd-wrap .sd-tab.active { background:" + INK + "; color:#fff; }",
     "#sd-wrap .sd-tab small { font-weight:500; opacity:.75; margin-left:4px; }",
+    // page-level section tabs (one panel per section; deep-linkable by URL hash)
+    "#sd-wrap .sd-ptabs { display:flex; flex-wrap:wrap; gap:4px; padding:5px; margin:0 0 16px; background:" + INK + "; border-radius:18px; }",
+    "#sd-wrap .sd-ptab { flex:1 1 auto; margin:0; -webkit-appearance:none; appearance:none; font-family:inherit; font-size:16px; font-weight:800; letter-spacing:0; text-transform:none; line-height:1.2; padding:11px 18px; border:0; border-radius:13px; background:transparent; color:#fff; cursor:pointer; white-space:nowrap; text-align:center; }",
+    "#sd-wrap .sd-ptab:hover { background:rgba(255,255,255,.16); }",
+    "#sd-wrap .sd-ptab[aria-selected=\"true\"] { background:#fff; color:" + INK + "; cursor:default; }",
+    "#sd-wrap .sd-ptab:focus { outline:none; }",
+    "#sd-wrap .sd-ptab:focus-visible { outline:3px solid #fff; outline-offset:2px; }",
+    "#sd-wrap .sd-panel[hidden] { display:none !important; }",
+    "#sd-wrap .sd-panel > :first-child { margin-top:0; }",
+    "#sd-wrap .sd-loading { margin:0; font-size:14px; color:" + MUTED + "; }",
     "#sd-card { background:#fff; color:" + INK + "; border-radius:14px; padding:12px 14px; margin:0 0 12px; font-size:15px; }",
     "#sd-card .sd-races { display:flex; gap:10px; flex-wrap:wrap; }",
     "#sd-card .sd-race { flex:1 1 260px; border:2px solid " + INK + "; border-radius:14px; padding:10px 12px; }",
@@ -161,6 +171,64 @@
     "  #sd-demo .sd-d-name { flex-basis:72px; font-size:13px; }",
     "  #sd-demo .sd-d-cnt { display:none; }",
     "}",
+    // May 2025 turnout subsection, appended inside the demographics tab after #sd-demo (hidden while empty)
+    "#sd-turnout { background:#fff; color:" + INK + "; border-radius:14px; padding:16px 16px 12px; margin:12px 0 0; position:relative; }",
+    "#sd-turnout:empty { display:none; }",
+    // roles: --sd-reg registered voters (palette slot 1), --sd-vot voted (slot 2); validated as an adjacent pair
+    "#sd-turnout { --sd-reg:#257de0; --sd-vot:#f47230; }",
+    "#sd-turnout h3 { margin:0; font-size:19px; font-weight:800; line-height:1.2; color:" + INK + "; text-transform:none; letter-spacing:0; }",
+    "#sd-turnout .sd-t-sub { font-size:13.5px; color:" + MUTED + "; margin:3px 0 10px; }",
+    "#sd-turnout .sd-t-tabs { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px; }",
+    "#sd-turnout .sd-t-tab { margin:0; -webkit-appearance:none; appearance:none; font-family:inherit; font-size:13px; font-weight:600; text-transform:none; letter-spacing:0; line-height:1.2; padding:6px 14px; border-radius:999px; background:#fff; color:" + INK + "; border:2px solid " + INK + "; cursor:pointer; }",
+    "#sd-turnout .sd-t-tab:hover { background:#fdeceb; } #sd-turnout .sd-t-tab.active { background:" + INK + "; color:#fff; }",
+    "#sd-turnout .sd-t-kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin:0 0 10px; }",
+    "#sd-turnout .sd-t-kpi { border:2px solid " + INK + "; border-radius:12px; padding:8px 11px; }",
+    "#sd-turnout .sd-t-kpi .k { font-size:12.5px; color:" + MUTED + "; }",
+    "#sd-turnout .sd-t-kpi .n { font-size:24px; font-weight:800; line-height:1.15; margin:2px 0 1px; }",
+    "#sd-turnout .sd-t-kpi .n small { font-size:14px; font-weight:600; color:" + MUTED + "; }",
+    "#sd-turnout .sd-t-kpi .s { font-size:12px; color:" + MUTED + "; }",
+    "#sd-turnout .sd-t-legend { display:flex; flex-wrap:wrap; gap:6px 16px; font-size:13px; margin:0 0 6px; }",
+    "#sd-turnout .sd-t-legend span { display:inline-flex; align-items:center; gap:6px; }",
+    "#sd-turnout .sd-t-legend i { width:12px; height:12px; border-radius:3px; display:inline-block; }",
+    "#sd-turnout .sd-t-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:10px; }",
+    "#sd-turnout .sd-t-card { border:2px solid " + INK + "; border-radius:12px; padding:9px 11px 8px; min-width:0; }",
+    "#sd-turnout .sd-t-card.wide { grid-column:1 / -1; }",
+    "#sd-turnout .sd-t-card b.t { display:block; font-size:13.5px; line-height:1.25; margin-bottom:6px; }",
+    "#sd-turnout .sd-t-card .cap { font-size:11.5px; color:" + MUTED + "; margin-top:6px; }",
+    "#sd-turnout .sd-t-row { display:grid; grid-template-columns:var(--sd-lw, 74px) minmax(0, 1fr); column-gap:8px; align-items:center; padding:3px 4px; border-radius:6px; cursor:default; outline:none; }",
+    "#sd-turnout .sd-t-row + .sd-t-row { margin-top:2px; }",
+    "#sd-turnout .sd-t-row:hover, #sd-turnout .sd-t-row:focus-visible, #sd-turnout .sd-t-row.hl { background:#f1f1f1; }",
+    "#sd-turnout .sd-t-row .l { font-size:12.5px; font-weight:700; line-height:1.2; }",
+    "#sd-turnout .sd-t-row .l small { display:block; font-weight:500; font-size:11px; color:" + MUTED + "; }",
+    "#sd-turnout .sd-t-bars { display:flex; flex-direction:column; gap:2px; min-width:0; position:relative; }",
+    "#sd-turnout .sd-t-bar { display:flex; align-items:center; gap:5px; height:12px; min-width:0; }",
+    "#sd-turnout .sd-t-bar i { display:block; height:100%; border-radius:0 4px 4px 0; flex:0 0 auto; }",
+    "#sd-turnout .sd-t-bar span { font-size:11.5px; line-height:1; font-variant-numeric:tabular-nums; white-space:nowrap; color:" + INK + "; }",
+    "#sd-turnout .sd-t-bar span.m { color:" + MUTED + "; }",
+    "#sd-turnout .sd-t-bar.one { height:14px; }",
+    "#sd-turnout .sd-t-ref { position:absolute; top:-3px; bottom:-3px; border-left:2px solid " + INK + "; opacity:.55; pointer-events:none; }",
+    "#sd-turnout .sd-t-tip { position:absolute; z-index:6; pointer-events:none; background:#fff; color:" + INK + "; border:2px solid " + INK + "; border-radius:10px; padding:8px 10px; font-size:12.5px; line-height:1.45; box-shadow:0 4px 12px rgba(0,0,0,.2); min-width:210px; max-width:300px; }",
+    "#sd-turnout .sd-t-tip[hidden] { display:none; }",
+    "#sd-turnout .sd-t-tip .r { display:flex; align-items:center; gap:6px; }",
+    "#sd-turnout .sd-t-tip .r i { width:12px; height:3px; border-radius:2px; flex:0 0 12px; }",
+    "#sd-turnout .sd-t-tip .r b { margin-left:auto; padding-left:12px; font-variant-numeric:tabular-nums; }",
+    "#sd-turnout .sd-t-tip .d { color:" + MUTED + "; margin-top:4px; }",
+    "#sd-turnout .sd-t-note { font-size:12.5px; color:" + MUTED + "; margin:10px 0 0; }",
+    "#sd-turnout details.sd-t-note summary { cursor:pointer; font-weight:600; color:" + INK + "; }",
+    "#sd-turnout details.sd-t-note ul { margin:6px 0 0; padding-left:18px; } #sd-turnout details.sd-t-note li { margin:3px 0; }",
+    "#sd-turnout .sd-t-toggle { margin:10px 0 0; -webkit-appearance:none; appearance:none; font-family:inherit; font-size:13px; font-weight:600; text-transform:none; letter-spacing:0; line-height:1.2; padding:6px 14px; border-radius:999px; background:#fff; color:" + INK + "; border:2px solid " + INK + "; cursor:pointer; }",
+    "#sd-turnout .sd-t-toggle:hover { background:#fdeceb; }",
+    "#sd-turnout .sd-t-tablewrap { overflow-x:auto; margin-top:10px; }",
+    "#sd-turnout table { border-collapse:collapse; width:100%; font-size:13px; font-variant-numeric:tabular-nums; }",
+    "#sd-turnout th, #sd-turnout td { padding:5px 8px; text-align:right; border-bottom:1px solid #e5e5e5; white-space:nowrap; background:none; color:" + INK + "; }",
+    "#sd-turnout th { font-weight:700; border-bottom:2px solid " + INK + "; }",
+    "#sd-turnout th:first-child, #sd-turnout td:first-child { text-align:left; }",
+    "#sd-turnout td.h { font-weight:800; background:#f6f6f6; }",
+    "#sd-turnout td small { color:" + MUTED + "; }",
+    "@media (max-width:520px) {",
+    "  #sd-turnout .sd-t-kpis { grid-template-columns:1fr 1fr; }",
+    "  #sd-turnout .sd-t-kpi .n { font-size:21px; }",
+    "}",
     // campaign money section (roles: --sd-pac PACs & committees, --sd-ind individuals/businesses/other)
     "#sd-fin { --sd-pac:#6a4ce2; --sd-ind:#eb6834; background:#fff; color:" + INK + "; border-radius:14px; padding:16px 16px 12px; margin:12px 0 0; }",
     "#sd-fin:empty { display:none; }",
@@ -230,6 +298,10 @@
     "  #sd-wrap .sd-label { flex-basis:100%; }",
     "  #sd-map { height:440px; }",
     "  #sd-map .sd-legend { font-size:11px; padding:5px 8px; max-width:170px; }",
+    "}",
+    "@media (max-width:640px) {",
+    "  #sd-wrap .sd-ptabs { display:grid; grid-template-columns:1fr 1fr; margin-bottom:14px; }",
+    "  #sd-wrap .sd-ptab { font-size:15px; padding:10px 8px; white-space:normal; }",
     "}"
   ].join("\n");
   var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
@@ -237,11 +309,90 @@
   var TITLE = (root.getAttribute("data-title") || "SAISD Board Elections").replace(/[<>&"]/g, "");
   var header = root.getAttribute("data-header") === "off" ? "" :
     '<div class="sd-header"><span class="sd-logo"><img src="' + here("../sa-dsa-logo.png") + '" alt="San Antonio DSA" /></span>' +
-    '<div><div class="sd-title">' + TITLE + '</div><div class="sd-sub">San Antonio ISD trustee races &middot; results by voting precinct, 2017&ndash;2025</div></div></div>';
+    '<div><div class="sd-title">' + TITLE + '</div><div class="sd-sub">San Antonio ISD trustee races, 2017&ndash;2025</div></div></div>';
+
+  // ---- Page sections, one tab each. The id is the URL hash (#demographics etc.); the results tab
+  // uses the map's own view hash (#2025, #2021-d7), with #results as an alias. Unknown hash = results.
+  var TABS = [
+    { id: "results", label: "Election results", aliases: ["map"] },
+    { id: "demographics", label: "Residents &amp; voters", aliases: ["demo", "people", "turnout", "voters"] },
+    { id: "dropoff", label: "Ballot drop-off", aliases: ["rolloff", "drop-off"] },
+    { id: "money", label: "Campaign money", aliases: ["finance", "fin"] }
+  ];
+  function panelHtml(id, inner, on) {
+    return '<div class="sd-panel" id="sd-panel-' + id + '" role="tabpanel" aria-labelledby="sd-ptab-' + id + '"' + (on ? "" : " hidden") + ">" + inner + "</div>";
+  }
   root.innerHTML = '<div id="sd-wrap">' + header +
-    '<div class="sd-row" role="tablist" aria-label="Election year"><span class="sd-label">Year</span><span id="sd-years" style="display:contents"></span></div>' +
-    '<div class="sd-row" role="tablist" aria-label="Race"><span class="sd-label">Race</span><span id="sd-races" style="display:contents"></span></div>' +
-    '<div id="sd-card" role="status" aria-live="polite">Loading results&hellip;</div><div id="sd-map"></div><div id="sd-demo"></div><div id="sd-rolloff"></div><div id="sd-fin"></div></div>';
+    '<div class="sd-ptabs" role="tablist" aria-label="Sections">' + TABS.map(function (t, i) {
+      return '<button type="button" class="sd-ptab" role="tab" id="sd-ptab-' + t.id + '" aria-controls="sd-panel-' + t.id + '" data-tab="' + t.id + '"' +
+        ' aria-selected="' + (i ? "false" : "true") + '" tabindex="' + (i ? "-1" : "0") + '">' + t.label + "</button>";
+    }).join("") + "</div>" +
+    panelHtml("results",
+      '<div class="sd-row" role="tablist" aria-label="Election year"><span class="sd-label">Year</span><span id="sd-years" style="display:contents"></span></div>' +
+      '<div class="sd-row" role="tablist" aria-label="Race"><span class="sd-label">Race</span><span id="sd-races" style="display:contents"></span></div>' +
+      '<div id="sd-card" role="status" aria-live="polite">Loading results&hellip;</div><div id="sd-map"></div>', true) +
+    // #sd-turnout: hook for the May 2025 turnout subsection (who voted); hidden while empty
+    panelHtml("demographics", '<div id="sd-demo"></div><div id="sd-turnout"></div>') +
+    panelHtml("dropoff", '<div id="sd-rolloff"></div>') +
+    panelHtml("money", '<div id="sd-fin"></div>') +
+    "</div>";
+
+  var activeTab = null, firstShow = {}, everyShow = {}, seen = {};
+  var mapHash = null, setMapView = null; // filled in by start() once the results are loaded
+  // Run fn the first time a tab's panel is visible (now, if it already has been). Sections render
+  // here so they measure their real width, not the 0px of a hidden panel.
+  function onFirstShow(id, fn) { if (seen[id]) fn(); else (firstShow[id] = firstShow[id] || []).push(fn); }
+  // Run fn every time a tab's panel is shown (after it's visible).
+  function onShow(id, fn) { (everyShow[id] = everyShow[id] || []).push(fn); }
+  function tabFromHash(h) {
+    h = String(h || "").replace(/^#/, "").toLowerCase();
+    for (var i = 0; i < TABS.length; i++) if (h === TABS[i].id || TABS[i].aliases.indexOf(h) !== -1) return TABS[i].id;
+    return "results";
+  }
+  function hashFor(id) { return id === "results" ? (mapHash ? mapHash() : "#results") : "#" + id; }
+  function showTab(id) {
+    if (id === activeTab) return;
+    activeTab = id;
+    TABS.forEach(function (t) {
+      var on = t.id === id, b = document.getElementById("sd-ptab-" + t.id);
+      b.setAttribute("aria-selected", on ? "true" : "false"); b.tabIndex = on ? 0 : -1;
+      document.getElementById("sd-panel-" + t.id).hidden = !on;
+    });
+    var first = !seen[id]; seen[id] = true;
+    if (first) (firstShow[id] || []).splice(0).forEach(function (fn) { fn(); });
+    (everyShow[id] || []).forEach(function (fn) { fn(); });
+  }
+  // user picked a tab: show it and add a history entry, so Back returns to the previous tab
+  function selectTab(id) {
+    if (id === activeTab) return;
+    showTab(id);
+    var h = hashFor(id);
+    if (location.hash !== h) { try { history.pushState(null, "", h); } catch (e) {} }
+  }
+  function syncFromHash() {
+    var id = tabFromHash(location.hash);
+    showTab(id);
+    if (id === "results" && setMapView) setMapView(location.hash);
+  }
+  var tabBtns = Array.prototype.slice.call(root.querySelectorAll(".sd-ptab"));
+  tabBtns.forEach(function (b, i) {
+    b.addEventListener("click", function () { selectTab(b.getAttribute("data-tab")); });
+    b.addEventListener("keydown", function (e) {
+      var k = e.key, n = tabBtns.length, j = null;
+      if (k === "ArrowRight" || k === "ArrowDown") j = (i + 1) % n;
+      else if (k === "ArrowLeft" || k === "ArrowUp") j = (i - 1 + n) % n;
+      else if (k === "Home") j = 0;
+      else if (k === "End") j = n - 1;
+      if (j === null) return;
+      e.preventDefault();
+      tabBtns[j].focus();
+      selectTab(tabBtns[j].getAttribute("data-tab"));
+    });
+  });
+  window.addEventListener("popstate", syncFromHash);
+  window.addEventListener("hashchange", syncFromHash);
+  // a section whose data didn't load says so, instead of leaving its tab blank
+  function failed(box, what) { box.innerHTML = '<p class="sd-loading">The ' + what + " didn&rsquo;t load. Please refresh the page.</p>"; }
 
   function loadLeaflet(cb) {
     if (!document.querySelector('link[href="' + LEAFLET_CSS.href + '"]')) {
@@ -292,14 +443,34 @@ function start() {
   }
   map.on("click", unhighlight);
   map.getContainer().addEventListener("mouseleave", unhighlight);
-  function onResize() { map.invalidateSize(); }
+  // In a hidden tab the map is 0px wide, so fitting there would pick a nonsense zoom:
+  // remember the bounds and fit once the map has a size again.
+  var pendingFit = null;
+  function fit(b, pad) {
+    if (map.getContainer().clientWidth) { pendingFit = null; map.fitBounds(b, { padding: [pad, pad], animate: false }); }
+    else pendingFit = [b, pad];
+  }
+  function onResize() {
+    if (!map.getContainer().clientWidth) return;
+    map.invalidateSize();
+    if (pendingFit) fit(pendingFit[0], pendingFit[1]);
+  }
   if (window.ResizeObserver) new ResizeObserver(onResize).observe($("sd-map"));
+  onShow("results", onResize);
+  mapHash = function () { return DATA ? "#" + year + (race === "all" ? "" : "-d" + race) : "#results"; };
+  // Back/Forward or an edited hash like #2021-d7 while the map is loaded
+  setMapView = function (h) {
+    if (!DATA) return;
+    var y = parseInt((h.match(/(\d{4})/) || [])[1], 10), r = (h.match(/[-\/]d(\d)/i) || [])[1];
+    r = r ? parseInt(r, 10) : "all";
+    if (DATA.elections.some(function (e) { return e.year === y; }) && (y !== year || r !== race)) selectYear(y, r);
+  };
 
   fetch(here("saisd-data.json")).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
     DATA = d;
     saisdLayer = L.geoJSON(d.saisd, { style: { color: INK, weight: 2.5, dashArray: "6 5", fill: true, fillColor: RED, fillOpacity: 0.04 }, interactive: false }).addTo(map);
     boundsAll = saisdLayer.getBounds();
-    map.fitBounds(boundsAll, { padding: [10, 10], animate: false });
+    fit(boundsAll, 10);
     var years = d.elections.map(function (e) { return e.year; });
     var want = parseInt(root.getAttribute("data-year"), 10);
     var hashYear = parseInt((location.hash.match(/(\d{4})/) || [])[1], 10);
@@ -341,7 +512,8 @@ function start() {
       var on = b.getAttribute("data-race") === String(r);
       b.classList.toggle("active", on); b.setAttribute("aria-selected", on ? "true" : "false");
     });
-    try { history.replaceState(null, "", "#" + year + (r === "all" ? "" : "-d" + r)); } catch (e) {}
+    // the map's view is the results tab's hash; leave the URL alone while another tab is showing
+    if (activeTab === "results") { try { history.replaceState(null, "", mapHash()); } catch (e) {} }
     draw();
   }
 
@@ -409,7 +581,7 @@ function start() {
     });
 
     var fitTo = race === "all" ? boundsAll : (races[0] && races[0]._bounds) || boundsAll;
-    map.fitBounds(fitTo, { padding: [16, 16], animate: false });
+    fit(fitTo, 16);
 
     legend = L.control({ position: "bottomleft" });
     legend.onAdd = function () {
@@ -494,6 +666,7 @@ function start() {
   // Independent of the map. Data: saisd-rolloff.json (scripts/saisd-rolloff/).
   function rolloff() {
     var box = document.getElementById("sd-rolloff");
+    box.innerHTML = '<p class="sd-loading">Loading&hellip;</p>';
     var SERIES = [["mayor", "Mayor", "--sd-s1"], ["council", "City council", "--sd-s2"], ["trustee", "SAISD trustee", "--sd-s3"]];
     fetch(here("saisd-rolloff.json")).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (rows) {
       var pooled = rows.filter(function (r) { return r.district === "ALL"; });
@@ -556,7 +729,7 @@ function start() {
         });
       }
       draw();
-      if (window.ResizeObserver) new ResizeObserver(function () { tip.hidden = true; draw(); }).observe(plot);
+      if (window.ResizeObserver) new ResizeObserver(function () { if (!plot.clientWidth) return; tip.hidden = true; draw(); }).observe(plot);
 
       // table view (all districts + pooled)
       var tw = box.querySelector(".sd-ro-tablewrap"), btn = box.querySelector(".sd-ro-toggle");
@@ -569,14 +742,15 @@ function start() {
       btn.addEventListener("click", function () {
         tw.hidden = !tw.hidden; btn.textContent = tw.hidden ? "Show table" : "Hide table"; btn.setAttribute("aria-expanded", tw.hidden ? "false" : "true");
       });
-    }).catch(function (e) { console.error("SAISD drop-off chart:", e); box.innerHTML = ""; });
+    }).catch(function (e) { console.error("SAISD drop-off chart:", e); failed(box, "drop-off chart"); });
   }
-  rolloff();
+  onFirstShow("dropoff", rolloff);
 
   // ---- District demographics: Census data for the current trustee districts ----
   // Independent of the map. Data: saisd-demographics.json (scripts/build-saisd-demographics.py).
   function demographics() {
     var box = document.getElementById("sd-demo");
+    box.innerHTML = '<p class="sd-loading">Loading&hellip;</p>';
     var RACE = ["--sd-r1", "--sd-r2", "--sd-r3", "--sd-r4", "--sd-r5"], RACE_INK = ["#fff", INK, INK, INK, "#fff"];
     var METRICS = [
       ["median_income", "Median household income", "money"],
@@ -692,7 +866,7 @@ function start() {
         b.addEventListener("click", function () { mode = b.getAttribute("data-m"); drawRace(); });
       });
       drawRace();
-      if (window.ResizeObserver) new ResizeObserver(function () { labelSegments(); }).observe(raceBox);
+      if (window.ResizeObserver) new ResizeObserver(function () { if (raceBox.clientWidth) labelSegments(); }).observe(raceBox);
 
       // snapshot cards: one metric each, districts 1-7 as bars, SAISD as a dashed reference line
       var grid = box.querySelector(".sd-d-grid");
@@ -738,14 +912,201 @@ function start() {
       btn.addEventListener("click", function () {
         tw.hidden = !tw.hidden; btn.textContent = tw.hidden ? "Show table" : "Hide table"; btn.setAttribute("aria-expanded", tw.hidden ? "false" : "true");
       });
-    }).catch(function (e) { console.error("SAISD demographics:", e); box.innerHTML = ""; });
+    }).catch(function (e) { console.error("SAISD demographics:", e); failed(box, "district data"); });
   }
-  demographics();
+  onFirstShow("demographics", demographics);
+  // ---- Who voted in May 2025: voters vs. registered voters, per trustee district ----
+  // Independent of the map. Data: saisd-turnout.json (scripts/build-saisd-turnout.py). District totals only.
+  function turnout() {
+    var box = document.getElementById("sd-turnout");
+    box.innerHTML = '<p class="sd-loading">Loading&hellip;</p>';
+    var SER = [["registered", "Registered voters", "--sd-reg"], ["voted", "Voted May 3, 2025", "--sd-vot"]];
+    function name(id) { return id === "SAISD" ? "All SAISD" : "District " + id; }
+    function p0(x) { return x == null ? "&ndash;" : Math.round(x) + "%"; }
+    function p1(x) { return x == null ? "&ndash;" : x.toFixed(1) + "%"; }
+    function c(x) { return x ? x[1] : null; }                 // [count, share] -> share (null if suppressed)
+    function n(x) { return x ? fmt(x[0]) : "fewer than 10"; }
+    var BALLOT = { contested: "trustee race on the ballot", uncontested: "trustee seat uncontested, not on the ballot", "not up": "no trustee seat up" };
+
+    fetch(here("saisd-turnout.json")).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (T) {
+      var A = {}; T.areas.forEach(function (a) { A[a.id] = a; });
+      var ids = ["SAISD"].concat(T.areas.filter(function (a) { return /^\d$/.test(a.id); }).map(function (a) { return a.id; }));
+      var sel = "SAISD";
+
+      box.innerHTML =
+        "<h3>Who voted in May 2025?</h3>" +
+        '<div class="sd-t-sub">People who voted in the May 3, 2025 joint city and school election, compared with all registered voters in the same trustee district. ' +
+        "Only Districts 1 and 3 had a trustee race; everywhere else the ballot was the San Antonio mayor and council races and an Alamo Colleges proposition.</div>" +
+        '<div class="sd-t-tabs" role="tablist" aria-label="District">' + ids.map(function (id) {
+          return '<button type="button" class="sd-t-tab" role="tab" data-id="' + id + '">' + (id === "SAISD" ? "All SAISD" : "D" + id) + "</button>";
+        }).join("") + "</div>" +
+        '<div class="sd-t-kpis"></div>' +
+        '<div class="sd-t-legend">' + SER.map(function (s) { return '<span><i style="background:var(' + s[2] + ')"></i>' + s[1] + "</span>"; }).join("") + "</div>" +
+        '<div class="sd-t-grid"></div>' +
+        '<button type="button" class="sd-t-toggle" aria-expanded="false">Show table</button><div class="sd-t-tablewrap" hidden></div>' +
+        '<div class="sd-t-note">Voters are matched by voter ID from Bexar County&rsquo;s public May 2025 voter rosters to the county&rsquo;s 2026 voter lists, which supply age and gender; ' +
+        "the 1% who had left the rolls can&rsquo;t be matched and are left out. <b>Spanish surname (county flag)</b> is the county&rsquo;s surname flag on each voter record. It is not race, and it undercounts Hispanic voters. " +
+        "Groups of fewer than 10 people are left blank. District lines: SAISD&rsquo;s 2022 trustee district map.</div>" +
+        '<details class="sd-t-note"><summary>How these numbers were made</summary><ul>' + T.notes.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></details>" +
+        '<div class="sd-t-tip" hidden></div>';
+
+      var tip = box.querySelector(".sd-t-tip"), grid = box.querySelector(".sd-t-grid"), kpis = box.querySelector(".sd-t-kpis");
+      function place(el) {
+        var b = el.getBoundingClientRect(), r = box.getBoundingClientRect(), tw = tip.offsetWidth;
+        tip.style.left = Math.min(Math.max(8, b.left - r.left + b.width / 2 - tw / 2), r.width - tw - 8) + "px";
+        tip.style.top = (b.bottom - r.top + 6) + "px";
+      }
+      function hover(el, html) {
+        function on() { tip.innerHTML = html(); tip.hidden = false; place(el); }
+        function off() { tip.hidden = true; }
+        el.addEventListener("mouseenter", on); el.addEventListener("mouseleave", off);
+        el.addEventListener("focus", on); el.addEventListener("blur", off); el.addEventListener("click", on);
+      }
+      function trow(label, value, key) { return '<div class="r">' + (key ? '<i style="background:var(' + key + ')"></i>' : "") + label + "<b>" + value + "</b></div>"; }
+      // one bar; the value goes at the tip of the voted bar only (selective labels; the rest is in tooltip + table)
+      function bar(x, max, key, lab, cls) {
+        var w = x == null ? 0 : 100 * x / max;
+        return '<div class="sd-t-bar' + (cls || "") + '"><i style="width:calc(' + w.toFixed(2) + "% - " + (lab ? 40 * w / 100 : 0).toFixed(1) + "px);background:var(" + key + ')"></i>' +
+          (lab ? "<span>" + lab(x) + "</span>" : x == null ? '<span class="m">&ndash;</span>' : "") + "</div>";
+      }
+      function pair(label, reg, vot, max, i) {
+        return '<div class="sd-t-row" tabindex="0" data-i="' + i + '"><span class="l">' + label + "</span>" +
+          '<div class="sd-t-bars">' + bar(reg, max, "--sd-reg") + bar(vot, max, "--sd-vot", p0) + "</div></div>";
+      }
+
+      function draw() {
+        var a = A[sel], ma = a.median_age;
+        Array.prototype.forEach.call(box.querySelectorAll(".sd-t-tab"), function (b) {
+          var on = b.getAttribute("data-id") === sel; b.classList.toggle("active", on); b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        kpis.innerHTML =
+          '<div class="sd-t-kpi"><div class="k">Turnout</div><div class="n">' + p1(a.turnout) + '</div><div class="s">' + fmt(a.voted) + " voters, " + fmt(a.registered) + " registered</div></div>" +
+          '<div class="sd-t-kpi"><div class="k">Median age</div><div class="n">' + (ma.voted == null ? "&ndash;" : ma.voted) + " <small>vs " + (ma.registered == null ? "&ndash;" : ma.registered) + '</small></div><div class="s">voters vs registered</div></div>' +
+          '<div class="sd-t-kpi"><div class="k">65 and older</div><div class="n">' + p0(c(a.age.voted[3])) + " <small>vs " + p0(c(a.age.registered[3])) + '</small></div><div class="s">of voters vs registered</div></div>' +
+          '<div class="sd-t-kpi"><div class="k">Spanish surname (county flag)</div><div class="n">' + p0(c(a.surname.voted)) + " <small>vs " + p0(c(a.surname.registered)) + '</small></div><div class="s">of voters vs registered</div></div>';
+
+        function mx(list) { var m = 5; list.forEach(function (x) { if (x) m = Math.max(m, x[1]); }); return m * 1.04; }
+        var ageMax = mx(a.age.registered.concat(a.age.voted)), gMax = mx(a.gender.registered.concat(a.gender.voted)), mMax = mx(a.method);
+        var tMax = 5; ids.forEach(function (id) { tMax = Math.max(tMax, A[id].turnout || 0); }); tMax *= 1.04;
+
+        grid.innerHTML =
+          '<div class="sd-t-card" data-c="age"><b class="t">Age on election day</b>' +
+          T.age_labels.map(function (l, i) { return pair(esc(l), c(a.age.registered[i]), c(a.age.voted[i]), ageMax, i); }).join("") +
+          '<div class="cap">Share of each group. Hover for turnout by age and the adult population (Census).</div></div>' +
+          '<div class="sd-t-card" data-c="gender" style="--sd-lw:96px"><b class="t">Gender on the voter record</b>' +
+          T.gender_labels.map(function (l, i) { return pair(esc(l), c(a.gender.registered[i]), c(a.gender.voted[i]), gMax, i); }).join("") +
+          '<div class="cap">Women are ' + p1(a.gender.adults_women && a.gender.adults_women[0]) + " of all adults here (Census estimate).</div></div>" +
+          '<div class="sd-t-card" data-c="surname" style="--sd-lw:96px"><b class="t">Spanish surname (county flag)</b>' +
+          pair("Flagged", c(a.surname.registered), c(a.surname.voted), 100, 0) +
+          '<div class="cap">The county&rsquo;s surname flag, not race. It misses many Hispanic voters (often married women), so it runs below the Census estimate of Hispanic eligible voters here (' +
+          p0(a.surname.hispanic_cvap && a.surname.hispanic_cvap[0]) + "). Compare voters with registrants, not with that figure.</div></div>" +
+          '<div class="sd-t-card" data-c="method" style="--sd-lw:96px"><b class="t">How they voted</b>' +
+          T.method_labels.map(function (l, i) {
+            return '<div class="sd-t-row" tabindex="0" data-i="' + i + '"><span class="l">' + esc(l) + '</span><div class="sd-t-bars">' + bar(c(a.method[i]), mMax, "--sd-vot", p0, " one") + "</div></div>";
+          }).join("") + '<div class="cap">Share of voters.</div></div>' +
+          '<div class="sd-t-card wide" data-c="turnout" style="--sd-lw:96px"><b class="t">Turnout by district</b>' +
+          ids.slice(1).concat(["SAISD"]).map(function (id) {
+            return '<div class="sd-t-row' + (id === sel ? " hl" : "") + '" tabindex="0" data-id="' + id + '"' + (id === "SAISD" ? ' style="margin-top:6px;border-top:1px solid #e5e5e5;border-radius:0 0 6px 6px"' : "") + ">" +
+              '<span class="l">' + name(id) + (A[id].ballot === "contested" ? "<small>trustee race</small>" : "") + "</span>" +
+              '<div class="sd-t-bars">' + bar(A[id].turnout, tMax, "--sd-vot", p1, " one") + "</div></div>";
+          }).join("") +
+          '<div class="cap">Share of registered voters who voted. Districts 1 and 3 had a contested trustee race; the rest voted only in the city and Alamo Colleges contests. Click a district to show it above.</div></div>';
+
+        function rows(card, fn) { Array.prototype.forEach.call(grid.querySelectorAll('[data-c="' + card + '"] .sd-t-row'), fn); }
+        rows("age", function (row) {
+          var i = +row.getAttribute("data-i");
+          hover(row, function () {
+            var ad = a.age.adults[i];
+            return "<strong>Age " + esc(T.age_labels[i]) + "</strong> &middot; " + name(sel) +
+              trow(SER[1][1], p1(c(a.age.voted[i])) + " &middot; " + n(a.age.voted[i]), SER[1][2]) +
+              trow(SER[0][1], p1(c(a.age.registered[i])) + " &middot; " + n(a.age.registered[i]), SER[0][2]) +
+              trow("All adults (Census)", ad ? ad[0].toFixed(1) + "% &plusmn;" + ad[1].toFixed(1) : "&ndash;") +
+              '<div class="d">' + (a.age.turnout[i] == null ? "Turnout not shown (small group)." : p1(a.age.turnout[i]) + " of registered voters this age voted.") + "</div>";
+          });
+        });
+        rows("gender", function (row) {
+          var i = +row.getAttribute("data-i");
+          hover(row, function () {
+            return "<strong>" + esc(T.gender_labels[i]) + "</strong> &middot; " + name(sel) +
+              trow(SER[1][1], p1(c(a.gender.voted[i])) + " &middot; " + n(a.gender.voted[i]), SER[1][2]) +
+              trow(SER[0][1], p1(c(a.gender.registered[i])) + " &middot; " + n(a.gender.registered[i]), SER[0][2]) +
+              '<div class="d">' + (a.gender.turnout[i] == null ? "Turnout not shown (small group)." : p1(a.gender.turnout[i]) + " of this group voted.") + "</div>";
+          });
+        });
+        rows("surname", function (row) {
+          hover(row, function () {
+            var s = a.surname;
+            return "<strong>Spanish surname (county flag)</strong> &middot; " + name(sel) +
+              trow(SER[1][1], p1(c(s.voted)) + " &middot; " + n(s.voted), SER[1][2]) +
+              trow(SER[0][1], p1(c(s.registered)) + " &middot; " + n(s.registered), SER[0][2]) +
+              '<div class="d">Turnout: ' + p1(s.turnout[0]) + " of flagged registrants voted, " + p1(s.turnout[1]) + " of the rest.</div>";
+          });
+        });
+        rows("method", function (row) {
+          var i = +row.getAttribute("data-i");
+          hover(row, function () { return "<strong>" + esc(T.method_labels[i]) + "</strong> &middot; " + name(sel) + trow("Share of voters", p1(c(a.method[i])) + " &middot; " + n(a.method[i]), "--sd-vot"); });
+        });
+        rows("turnout", function (row) {
+          var id = row.getAttribute("data-id"), d = A[id];
+          hover(row, function () {
+            return "<strong>" + name(id) + "</strong>" + (id === "SAISD" ? "" : " &middot; " + BALLOT[d.ballot]) +
+              trow("Turnout", p1(d.turnout), "--sd-vot") + trow("Voted", fmt(d.voted)) + trow("Registered", fmt(d.registered)) +
+              trow("Voters per 100 eligible adults", d.voted_per_100_cvap == null ? "&ndash;" : d.voted_per_100_cvap.toFixed(1));
+          });
+          row.addEventListener("click", function () { if (id !== sel) { sel = id; tip.hidden = true; draw(); } });
+        });
+      }
+      Array.prototype.forEach.call(box.querySelectorAll(".sd-t-tab"), function (b) {
+        b.addEventListener("click", function () { sel = b.getAttribute("data-id"); tip.hidden = true; draw(); });
+      });
+      draw();
+
+      // table view: every published number, all areas
+      var tw = box.querySelector(".sd-t-tablewrap"), btn = box.querySelector(".sd-t-toggle");
+      function cells(f) { return ids.map(function (id) { return "<td>" + f(A[id]) + "</td>"; }).join(""); }
+      function cnt(x) { return x ? fmt(x[0]) + " <small>" + x[1].toFixed(1) + "%</small>" : "&ndash;"; }
+      function moe(x) { return x ? x[0].toFixed(1) + "% <small>&plusmn;" + x[1].toFixed(1) + "</small>" : "&ndash;"; }
+      function head(t) { return '<tr><td class="h" colspan="' + (ids.length + 1) + '">' + t + "</td></tr>"; }
+      function line(t, f) { return "<tr><td>" + t + "</td>" + cells(f) + "</tr>"; }
+      function group(t, labels, f) { return head(t) + labels.map(function (l, i) { return line(esc(l), function (a) { return f(a, i); }); }).join(""); }
+      tw.innerHTML = "<table><thead><tr><th></th>" + ids.map(function (id) { return "<th>" + (id === "SAISD" ? "All SAISD" : "D" + id) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+        line("Registered voters", function (a) { return fmt(a.registered); }) +
+        line("Voted May 3, 2025", function (a) { return fmt(a.voted); }) +
+        line("Turnout", function (a) { return p1(a.turnout); }) +
+        line("Voters per 100 eligible adults", function (a) { return a.voted_per_100_cvap == null ? "&ndash;" : a.voted_per_100_cvap.toFixed(1); }) +
+        line("Trustee race on the ballot", function (a) { return a.id === "SAISD" ? "D1, D3" : a.ballot === "contested" ? "yes" : "no"; }) +
+        line("Median age, voters", function (a) { return a.median_age.voted == null ? "&ndash;" : a.median_age.voted; }) +
+        line("Median age, registered", function (a) { return a.median_age.registered == null ? "&ndash;" : a.median_age.registered; }) +
+        group("Age, voters", T.age_labels, function (a, i) { return cnt(a.age.voted[i]); }) +
+        group("Age, registered voters", T.age_labels, function (a, i) { return cnt(a.age.registered[i]); }) +
+        group("Age, all adults (Census estimate)", T.age_labels, function (a, i) { return moe(a.age.adults[i]); }) +
+        group("Turnout by age", T.age_labels, function (a, i) { return p1(a.age.turnout[i]); }) +
+        group("Gender, voters", T.gender_labels, function (a, i) { return cnt(a.gender.voted[i]); }) +
+        group("Gender, registered voters", T.gender_labels, function (a, i) { return cnt(a.gender.registered[i]); }) +
+        line("Women, all adults (Census estimate)", function (a) { return moe(a.gender.adults_women); }) +
+        head("Spanish surname (county flag)") +
+        line("Voters", function (a) { return cnt(a.surname.voted); }) +
+        line("Registered voters", function (a) { return cnt(a.surname.registered); }) +
+        line("Turnout, flagged / not flagged", function (a) { return p1(a.surname.turnout[0]) + " / " + p1(a.surname.turnout[1]); }) +
+        line("Hispanic eligible voters (Census estimate)", function (a) { return moe(a.surname.hispanic_cvap); }) +
+        group("How they voted", T.method_labels, function (a, i) { return cnt(a.method[i]); }) +
+        head("Matching") +
+        line("2025 roster voters placed here", function (a) { return fmt(a.match.roster_voters); }) +
+        line("Matched to the 2026 voter lists", function (a) { return p1(a.match.rate); }) +
+        line("Official trustee-race ballots", function (a) { return a.official_trustee_ballots ? fmt(a.official_trustee_ballots) : "&ndash;"; }) +
+        "</tbody></table>";
+      btn.addEventListener("click", function () {
+        tw.hidden = !tw.hidden; btn.textContent = tw.hidden ? "Show table" : "Hide table"; btn.setAttribute("aria-expanded", tw.hidden ? "false" : "true");
+      });
+    }).catch(function (e) { console.error("SAISD turnout:", e); failed(box, "turnout data"); });
+  }
+  onFirstShow("demographics", turnout);
 
   // ---- Campaign money: itemized contributions per candidate, by race and over time ----
   // Independent of the map. Data: saisd-finance.json (saisd_finance repo: export_web.py).
   function finance() {
     var box = document.getElementById("sd-fin");
+    box.innerHTML = '<p class="sd-loading">Loading&hellip;</p>';
     var SRC = [["pac", "PACs &amp; political committees", "--sd-pac"], ["other", "Individuals, businesses &amp; other", "--sd-ind"]];
     function money(n) { return "$" + Math.round(n).toLocaleString(); }
     function short(n) { return n >= 1000 ? "$" + (n / 1000).toFixed(n >= 10000 || n % 1000 === 0 ? 0 : 1) + "k" : "$" + Math.round(n); }
@@ -974,10 +1335,13 @@ function start() {
         tw.hidden = !tw.hidden; btn.textContent = tw.hidden ? "Show table" : "Hide table"; btn.setAttribute("aria-expanded", tw.hidden ? "false" : "true");
       });
       setView("all");
-      if (window.ResizeObserver) new ResizeObserver(function () { tip.hidden = true; draw(); }).observe(plot);
-    }).catch(function (e) { console.error("SAISD campaign money:", e); box.innerHTML = ""; });
+      if (window.ResizeObserver) new ResizeObserver(function () { if (!plot.clientWidth) return; tip.hidden = true; draw(); }).observe(plot);
+    }).catch(function (e) { console.error("SAISD campaign money:", e); failed(box, "campaign money data"); });
   }
-  finance();
+  onFirstShow("money", finance);
 
-  loadLeaflet(start);
+  onFirstShow("results", function () { loadLeaflet(start); });
+
+  // open the tab named in the URL (default: results); sections load the first time their tab opens
+  syncFromHash();
 })();
