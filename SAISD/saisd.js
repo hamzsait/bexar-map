@@ -102,6 +102,65 @@
     "#sd-rolloff th { font-weight:700; border-bottom:2px solid " + INK + "; }",
     "#sd-rolloff th:first-child, #sd-rolloff td:first-child { text-align:left; }",
     "#sd-rolloff tr.pooled td { font-weight:700; }",
+    // district demographics section (roles: --sd-r1..5 Hispanic, white, Black, Asian, other; --sd-bar single-series bars)
+    "#sd-demo { --sd-r1:#257de0; --sd-r2:#00b894; --sd-r3:#f2a600; --sd-r4:#ee7fac; --sd-r5:#6a4ce2; --sd-bar:#257de0; background:#fff; color:" + INK + "; border-radius:14px; padding:16px 16px 12px; margin:12px 0 0; position:relative; }",
+    "#sd-demo:empty { display:none; }",
+    "#sd-demo h3 { margin:0; font-size:19px; font-weight:800; line-height:1.2; color:" + INK + "; text-transform:none; letter-spacing:0; }",
+    "#sd-demo h4 { margin:16px 0 2px; font-size:16px; font-weight:800; line-height:1.25; color:" + INK + "; text-transform:none; letter-spacing:0; }",
+    "#sd-demo .sd-d-sub { font-size:13.5px; color:" + MUTED + "; margin:3px 0 10px; }",
+    "#sd-demo .sd-d-top { display:flex; flex-wrap:wrap-reverse; gap:12px 16px; align-items:flex-start; }",
+    "#sd-demo .sd-d-main { flex:1 1 340px; min-width:0; }",
+    "#sd-demo .sd-d-loc { flex:0 0 190px; margin:0 auto; }",
+    "#sd-demo .sd-d-loc svg { display:block; width:100%; height:auto; }",
+    "#sd-demo .sd-d-loc path { fill:#e9e9e9; stroke:#fff; stroke-width:1.5; vector-effect:non-scaling-stroke; transition:fill .12s; }",
+    "#sd-demo .sd-d-loc path.on { fill:" + RED + "; }",
+    "#sd-demo .sd-d-loc text { font-family:inherit; font-size:12px; font-weight:800; fill:" + INK + "; pointer-events:none; }",
+    "#sd-demo .sd-d-loc .cap { font-size:11.5px; color:" + MUTED + "; text-align:center; margin-top:2px; }",
+    "#sd-demo .sd-d-tabs { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 8px; }",
+    "#sd-demo .sd-d-tab { margin:0; -webkit-appearance:none; appearance:none; font-family:inherit; font-size:13px; font-weight:600; text-transform:none; letter-spacing:0; line-height:1.2; padding:6px 14px; border-radius:999px; background:#fff; color:" + INK + "; border:2px solid " + INK + "; cursor:pointer; }",
+    "#sd-demo .sd-d-tab:hover { background:#fdeceb; } #sd-demo .sd-d-tab.active { background:" + INK + "; color:#fff; }",
+    "#sd-demo .sd-d-legend { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:13px; margin:0 0 6px; }",
+    "#sd-demo .sd-d-legend span { display:inline-flex; align-items:center; gap:6px; }",
+    "#sd-demo .sd-d-legend i { width:12px; height:12px; border-radius:3px; display:inline-block; }",
+    "#sd-demo .sd-d-row { display:flex; align-items:center; gap:10px; padding:3px 6px; border-radius:8px; font-size:14px; }",
+    "#sd-demo .sd-d-row.hl, #sd-demo .sd-d-row:hover { background:#f4f4f4; }",
+    "#sd-demo .sd-d-row.sep { margin-top:8px; border-top:1px solid #e5e5e5; padding-top:7px; border-radius:0 0 8px 8px; }",
+    "#sd-demo .sd-d-name { flex:0 0 92px; font-weight:600; white-space:nowrap; }",
+    "#sd-demo .sd-d-seg { flex:1 1 auto; display:flex; height:22px; min-width:0; gap:2px; }",
+    "#sd-demo .sd-d-seg span { display:flex; align-items:center; justify-content:center; height:100%; font-size:11.5px; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; min-width:0; }",
+    "#sd-demo .sd-d-seg span:first-child { border-radius:4px 0 0 4px; } #sd-demo .sd-d-seg span:last-child { border-radius:0 4px 4px 0; }",
+    "#sd-demo .sd-d-cnt { flex:0 0 64px; text-align:right; font-size:12.5px; color:" + MUTED + "; font-variant-numeric:tabular-nums; }",
+    "#sd-demo .sd-d-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:10px; margin-top:6px; }",
+    "#sd-demo .sd-d-card { border:2px solid " + INK + "; border-radius:12px; padding:9px 11px 8px; }",
+    "#sd-demo .sd-d-card b.t { display:block; font-size:13.5px; line-height:1.25; margin-bottom:6px; }",
+    "#sd-demo .sd-d-bars { display:grid; grid-template-columns:22px 1fr 54px; column-gap:6px; row-gap:3px; align-items:center; position:relative; font-size:12.5px; }",
+    "#sd-demo .sd-d-bars .l { font-weight:700; }",
+    "#sd-demo .sd-d-bars .v { text-align:right; font-variant-numeric:tabular-nums; }",
+    "#sd-demo .sd-d-bars .tr { height:12px; position:relative; }",
+    "#sd-demo .sd-d-bars .tr span { display:block; height:100%; background:var(--sd-bar); border-radius:0 4px 4px 0; min-width:1px; }",
+    "#sd-demo .sd-d-bars .hit { display:contents; }",
+    "#sd-demo .sd-d-bars .hit.hl > *, #sd-demo .sd-d-bars .hit:hover > * { background:#f1f1f1; }",
+    "#sd-demo .sd-d-bars .ref { grid-column:2; grid-row:1 / span 7; position:relative; height:100%; pointer-events:none; }",
+    "#sd-demo .sd-d-bars .ref i { position:absolute; top:-2px; bottom:-2px; border-left:2px dashed " + INK + "; opacity:.7; }",
+    "#sd-demo .sd-d-card .cap { font-size:11.5px; color:" + MUTED + "; margin-top:5px; }",
+    "#sd-demo .sd-d-tip { position:absolute; z-index:6; pointer-events:none; background:#fff; color:" + INK + "; border:2px solid " + INK + "; border-radius:10px; padding:8px 10px; font-size:12.5px; line-height:1.45; box-shadow:0 4px 12px rgba(0,0,0,.2); min-width:200px; max-width:290px; }",
+    "#sd-demo .sd-d-tip[hidden] { display:none; }",
+    "#sd-demo .sd-d-tip .r { display:flex; align-items:center; gap:6px; }",
+    "#sd-demo .sd-d-tip .r i { width:10px; height:10px; border-radius:2px; flex:0 0 10px; }",
+    "#sd-demo .sd-d-tip .r b { margin-left:auto; padding-left:12px; font-variant-numeric:tabular-nums; }",
+    "#sd-demo .sd-d-note { font-size:12.5px; color:" + MUTED + "; margin:10px 0 0; }",
+    "#sd-demo .sd-d-toggle { margin:10px 0 0; -webkit-appearance:none; appearance:none; font-family:inherit; font-size:13px; font-weight:600; text-transform:none; letter-spacing:0; line-height:1.2; padding:6px 14px; border-radius:999px; background:#fff; color:" + INK + "; border:2px solid " + INK + "; cursor:pointer; }",
+    "#sd-demo .sd-d-toggle:hover { background:#fdeceb; }",
+    "#sd-demo .sd-d-tablewrap { overflow-x:auto; margin-top:10px; }",
+    "#sd-demo table { border-collapse:collapse; width:100%; font-size:13px; font-variant-numeric:tabular-nums; }",
+    "#sd-demo th, #sd-demo td { padding:5px 8px; text-align:right; border-bottom:1px solid #e5e5e5; white-space:nowrap; background:none; color:" + INK + "; }",
+    "#sd-demo th { font-weight:700; border-bottom:2px solid " + INK + "; }",
+    "#sd-demo th:first-child, #sd-demo td:first-child { text-align:left; }",
+    "#sd-demo td small { color:" + MUTED + "; }",
+    "@media (max-width:620px) {",
+    "  #sd-demo .sd-d-name { flex-basis:72px; font-size:13px; }",
+    "  #sd-demo .sd-d-cnt { display:none; }",
+    "}",
     // campaign money section (roles: --sd-pac PACs & committees, --sd-ind individuals/businesses/other)
     "#sd-fin { --sd-pac:#6a4ce2; --sd-ind:#eb6834; background:#fff; color:" + INK + "; border-radius:14px; padding:16px 16px 12px; margin:12px 0 0; }",
     "#sd-fin:empty { display:none; }",
@@ -182,7 +241,7 @@
   root.innerHTML = '<div id="sd-wrap">' + header +
     '<div class="sd-row" role="tablist" aria-label="Election year"><span class="sd-label">Year</span><span id="sd-years" style="display:contents"></span></div>' +
     '<div class="sd-row" role="tablist" aria-label="Race"><span class="sd-label">Race</span><span id="sd-races" style="display:contents"></span></div>' +
-    '<div id="sd-card" role="status" aria-live="polite">Loading results&hellip;</div><div id="sd-map"></div><div id="sd-rolloff"></div><div id="sd-fin"></div></div>';
+    '<div id="sd-card" role="status" aria-live="polite">Loading results&hellip;</div><div id="sd-map"></div><div id="sd-demo"></div><div id="sd-rolloff"></div><div id="sd-fin"></div></div>';
 
   function loadLeaflet(cb) {
     if (!document.querySelector('link[href="' + LEAFLET_CSS.href + '"]')) {
@@ -513,6 +572,175 @@ function start() {
     }).catch(function (e) { console.error("SAISD drop-off chart:", e); box.innerHTML = ""; });
   }
   rolloff();
+
+  // ---- District demographics: Census data for the current trustee districts ----
+  // Independent of the map. Data: saisd-demographics.json (scripts/build-saisd-demographics.py).
+  function demographics() {
+    var box = document.getElementById("sd-demo");
+    var RACE = ["--sd-r1", "--sd-r2", "--sd-r3", "--sd-r4", "--sd-r5"], RACE_INK = ["#fff", INK, INK, INK, "#fff"];
+    var METRICS = [
+      ["median_income", "Median household income", "money"],
+      ["poverty", "People living in poverty", "pct"],
+      ["bachelors", "Adults 25+ with a bachelor&rsquo;s degree", "pct"],
+      ["renters", "Households that rent their home", "pct"],
+      ["rent_burden", "Renters spending 30%+ of income on rent", "pct"],
+      ["limited_english", "Limited-English households", "pct", "No one 14 or older speaks English very well"],
+      ["under18", "Residents under 18", "pct", "2020 Census count"],
+      ["age65", "Residents 65 and older", "pct"]
+    ];
+    function name(id) { return id === "SAISD" ? "All SAISD" : id === "Bexar" ? "Bexar County" : "District " + id; }
+    function val(a, k) { var v = a[k]; return v == null ? null : typeof v === "number" ? v : v[0]; }
+    function moe(a, k) { var v = a[k]; return v && typeof v !== "number" ? v[1] : null; }
+    function show(k, v) { return v == null ? "&ndash;" : k === "median_income" ? "$" + (v / 1000).toFixed(1) + "k" : v.toFixed(v >= 10 ? 0 : 1) + "%"; }
+    function full(k, v) { return v == null ? "&ndash;" : k === "median_income" ? "$" + fmt(Math.round(v / 100) * 100) : v.toFixed(1) + "%"; }
+
+    fetch(here("saisd-demographics.json")).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (D) {
+      var A = {}; D.areas.forEach(function (a) { A[a.id] = a; });
+      var dists = D.areas.filter(function (a) { return /^\d$/.test(a.id); });
+      var rows = dists.concat([A.SAISD, A.Bexar]);
+      var mode = "pop";
+
+      // locator map of the official districts
+      var minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+      function eachPt(g, fn) { (g.type === "Polygon" ? [g.coordinates] : g.coordinates).forEach(function (poly) { poly.forEach(function (ring) { ring.forEach(fn); }); }); }
+      Object.keys(D.outlines).forEach(function (d) { eachPt(D.outlines[d], function (p) { minX = Math.min(minX, p[0]); maxX = Math.max(maxX, p[0]); minY = Math.min(minY, p[1]); maxY = Math.max(maxY, p[1]); }); });
+      var kx = Math.cos((minY + maxY) / 2 * Math.PI / 180), W = 190, sc = W / ((maxX - minX) * kx), H = Math.ceil((maxY - minY) * sc);
+      function px(p) { return ((p[0] - minX) * kx * sc).toFixed(1) + "," + ((maxY - p[1]) * sc).toFixed(1); }
+      var loc = '<svg viewBox="-2 -2 ' + (W + 4) + " " + (H + 4) + '" role="img" aria-label="Map of SAISD&rsquo;s seven trustee districts">' +
+        Object.keys(D.outlines).sort().map(function (d) {
+          var g = D.outlines[d], path = "";
+          (g.type === "Polygon" ? [g.coordinates] : g.coordinates).forEach(function (poly) { poly.forEach(function (ring) { path += "M" + ring.map(px).join("L") + "Z"; }); });
+          return '<path data-d="' + d + '" d="' + path + '"/>';
+        }).join("") +
+        Object.keys(D.labels).map(function (d) { var p = px(D.labels[d]).split(","); return '<text x="' + p[0] + '" y="' + (+p[1] + 4) + '" text-anchor="middle">' + d + "</text>"; }).join("") + "</svg>";
+
+      box.innerHTML =
+        "<h3>Who lives in each district?</h3>" +
+        '<div class="sd-d-sub">Census data for SAISD&rsquo;s seven trustee districts as redrawn in 2022 (in use since the May 2023 election), with all of SAISD and Bexar County for comparison.</div>' +
+        '<div class="sd-d-top"><div class="sd-d-main">' +
+        '<h4 style="margin-top:0">Race and ethnicity</h4>' +
+        '<div class="sd-d-tabs" role="tablist" aria-label="Population"><button type="button" class="sd-d-tab" role="tab" data-m="pop">All residents</button>' +
+        '<button type="button" class="sd-d-tab" role="tab" data-m="cvap">Eligible voters (citizens 18+)</button></div>' +
+        '<div class="sd-d-legend">' + D.race_labels.map(function (l, i) { return '<span><i style="background:var(' + RACE[i] + ')"></i>' + esc(l) + "</span>"; }).join("") + "</div>" +
+        '<div class="sd-d-race"></div></div>' +
+        '<div class="sd-d-loc">' + loc + '<div class="cap">Trustee districts (SAISD map)</div></div></div>' +
+        "<h4>Neighborhood snapshot</h4>" +
+        '<div class="sd-d-sub" style="margin-bottom:4px">Bars are districts 1&ndash;7; the dashed line is SAISD overall. Hover for the margin of error.</div>' +
+        '<div class="sd-d-grid"></div>' +
+        '<button type="button" class="sd-d-toggle" aria-expanded="false">Show table</button><div class="sd-d-tablewrap" hidden></div>' +
+        '<div class="sd-d-note">Race and ethnicity: White, Black, Asian and other are non-Hispanic; Hispanic or Latino is any race. ' +
+        "All residents: 2020 Census counts. Eligible voters: Census citizen voting-age population estimates, 2020&ndash;2024. " +
+        "Everything else: American Community Survey 2019&ndash;2023 five-year estimates. Survey figures are split from census block groups into districts by population, so each comes with a margin of error of a few points (90% confidence). Treat small gaps between districts as ties. " +
+        "District lines: SAISD&rsquo;s published trustee district map. The 2017&ndash;2021 elections used older lines that SAISD hasn&rsquo;t published, so these figures describe the current districts only.</div>" +
+        '<div class="sd-d-tip" hidden></div>';
+
+      var tip = box.querySelector(".sd-d-tip"), raceBox = box.querySelector(".sd-d-race");
+      function hl(d) {
+        Array.prototype.forEach.call(box.querySelectorAll("[data-d]"), function (el) {
+          var on = d != null && el.getAttribute("data-d") === d;
+          if (el.tagName.toLowerCase() === "path") el.classList.toggle("on", on); else el.classList.toggle("hl", on);
+        });
+      }
+      function place(el) {
+        if (!el.getBoundingClientRect().width && el.children.length > 1) el = el.children[1]; // display:contents rows: anchor to the bar
+        var b = el.getBoundingClientRect(), r = box.getBoundingClientRect(), tw = tip.offsetWidth;
+        var left = Math.min(Math.max(8, b.left - r.left + b.width / 2 - tw / 2), r.width - tw - 8);
+        var top = b.bottom - r.top + 6;
+        tip.style.left = left + "px"; tip.style.top = top + "px";
+      }
+      function hover(el, d, html) {
+        el.addEventListener("mouseenter", function () { hl(d); tip.innerHTML = html(); tip.hidden = false; place(el); });
+        el.addEventListener("mouseleave", function () { hl(null); tip.hidden = true; });
+        el.addEventListener("click", function () { hl(d); tip.innerHTML = html(); tip.hidden = false; place(el); });
+      }
+
+      function shares(a) {
+        if (mode === "pop") return a.race_pop.map(function (n) { return [100 * n / a.pop, null]; });
+        return a.race_cvap.map(function (x) { return x ? [x[0], x[1]] : [0, null]; });
+      }
+      function drawRace() {
+        Array.prototype.forEach.call(box.querySelectorAll(".sd-d-tab"), function (b) {
+          var on = b.getAttribute("data-m") === mode; b.classList.toggle("active", on); b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        raceBox.innerHTML = rows.map(function (a, i) {
+          var s = shares(a);
+          return '<div class="sd-d-row' + (i === dists.length ? " sep" : "") + '"' + (/^\d$/.test(a.id) ? ' data-d="' + a.id + '"' : "") + ' data-i="' + i + '">' +
+            '<span class="sd-d-name">' + name(a.id) + '</span><span class="sd-d-seg">' +
+            s.map(function (x, k) { return x[0] > 0 ? '<span data-k="' + k + '" style="flex:' + x[0].toFixed(2) + " 1 0;background:var(" + RACE[k] + ");color:" + RACE_INK[k] + '"></span>' : ""; }).join("") +
+            '</span><span class="sd-d-cnt">' + (mode === "pop" ? fmt(a.pop) : fmt(a.cvap[0])) + "</span></div>";
+        }).join("") + '<div class="sd-d-row" style="padding-top:0"><span class="sd-d-name"></span><span style="flex:1 1 auto"></span><span class="sd-d-cnt" style="font-size:11px">' + (mode === "pop" ? "people" : "eligible") + "</span></div>";
+        labelSegments();
+        Array.prototype.forEach.call(raceBox.querySelectorAll(".sd-d-row[data-i]"), function (row) {
+          var a = rows[+row.getAttribute("data-i")];
+          hover(row, /^\d$/.test(a.id) ? a.id : null, function () {
+            var s = shares(a);
+            return "<strong>" + name(a.id) + "</strong> &middot; " + (mode === "pop" ? fmt(a.pop) + " residents (2020)" : fmt(a.cvap[0]) + " &plusmn;" + fmt(a.cvap[1]) + " eligible voters") +
+              D.race_labels.map(function (l, k) {
+                return '<div class="r"><i style="background:var(' + RACE[k] + ')"></i>' + esc(l) + "<b>" + s[k][0].toFixed(1) + "%" + (s[k][1] != null ? " &plusmn;" + s[k][1].toFixed(1) : "") + "</b></div>";
+              }).join("");
+          });
+        });
+      }
+      // a percent goes inside a segment only when it fits
+      function labelSegments() {
+        Array.prototype.forEach.call(raceBox.querySelectorAll(".sd-d-seg span"), function (sp) {
+          var row = rows[+sp.parentNode.parentNode.getAttribute("data-i")], v = shares(row)[+sp.getAttribute("data-k")][0];
+          sp.textContent = sp.getBoundingClientRect().width >= 34 ? Math.round(v) + "%" : "";
+        });
+      }
+      Array.prototype.forEach.call(box.querySelectorAll(".sd-d-tab"), function (b) {
+        b.addEventListener("click", function () { mode = b.getAttribute("data-m"); drawRace(); });
+      });
+      drawRace();
+      if (window.ResizeObserver) new ResizeObserver(function () { labelSegments(); }).observe(raceBox);
+
+      // snapshot cards: one metric each, districts 1-7 as bars, SAISD as a dashed reference line
+      var grid = box.querySelector(".sd-d-grid");
+      grid.innerHTML = METRICS.map(function (m) {
+        var k = m[0], max = 0;
+        rows.forEach(function (a) { max = Math.max(max, val(a, k) || 0); });
+        max *= 1.05;
+        var ref = val(A.SAISD, k);
+        return '<div class="sd-d-card"><b class="t">' + m[1] + '</b><div class="sd-d-bars">' +
+          dists.map(function (a, i) {
+            var v = val(a, k), gr = "grid-row:" + (i + 1) + ";";
+            return '<span class="hit" data-d="' + a.id + '" data-k="' + k + '"><span class="l" style="' + gr + 'grid-column:1">' + a.id + '</span><span class="tr" style="' + gr + 'grid-column:2"><span style="width:' + (100 * (v || 0) / max).toFixed(1) + '%"></span></span><span class="v" style="' + gr + 'grid-column:3">' + show(k, v) + "</span></span>";
+          }).join("") +
+          '<span class="ref"><i style="left:' + (100 * ref / max).toFixed(1) + '%"></i></span></div>' +
+          '<div class="cap">SAISD ' + full(k, ref) + " &middot; Bexar County " + full(k, val(A.Bexar, k)) + (m[3] ? " &middot; " + m[3] : "") + "</div></div>";
+      }).join("");
+      Array.prototype.forEach.call(grid.querySelectorAll(".hit"), function (h) {
+        var d = h.getAttribute("data-d"), k = h.getAttribute("data-k"), m = METRICS.filter(function (x) { return x[0] === k; })[0];
+        hover(h, d, function () {
+          var a = A[d], e = moe(a, k);
+          return "<strong>District " + d + "</strong> &middot; " + m[1] +
+            '<div class="r">District ' + d + "<b>" + full(k, val(a, k)) + (e != null ? " &plusmn;" + e.toFixed(1) : "") + "</b></div>" +
+            '<div class="r">All SAISD<b>' + full(k, val(A.SAISD, k)) + "</b></div>" +
+            '<div class="r">Bexar County<b>' + full(k, val(A.Bexar, k)) + "</b></div>" +
+            (k === "median_income" ? '<div style="color:' + MUTED + ';margin-top:3px">Estimated from income brackets.</div>' : "");
+        });
+      });
+      Array.prototype.forEach.call(box.querySelectorAll(".sd-d-loc path"), function (p) {
+        var d = p.getAttribute("data-d");
+        p.addEventListener("mouseenter", function () { hl(d); }); p.addEventListener("mouseleave", function () { hl(null); });
+      });
+
+      // table view: every number, with margins of error
+      var tw = box.querySelector(".sd-d-tablewrap"), btn = box.querySelector(".sd-d-toggle");
+      var cell = function (a, k) { var e = moe(a, k); return full(k, val(a, k)) + (e != null ? " <small>&plusmn;" + e.toFixed(1) + "</small>" : ""); };
+      tw.innerHTML = "<table><thead><tr><th></th>" + rows.map(function (a) { return "<th>" + name(a.id).replace("District ", "D") + "</th>"; }).join("") + "</tr></thead><tbody>" +
+        "<tr><td>Residents (2020)</td>" + rows.map(function (a) { return "<td>" + fmt(a.pop) + "</td>"; }).join("") + "</tr>" +
+        "<tr><td>Eligible voters</td>" + rows.map(function (a) { return "<td>" + fmt(a.cvap[0]) + " <small>&plusmn;" + fmt(a.cvap[1]) + "</small></td>"; }).join("") + "</tr>" +
+        D.race_labels.map(function (l, i) { return "<tr><td>" + esc(l) + ", residents</td>" + rows.map(function (a) { return "<td>" + (100 * a.race_pop[i] / a.pop).toFixed(1) + "%</td>"; }).join("") + "</tr>"; }).join("") +
+        D.race_labels.map(function (l, i) { return "<tr><td>" + esc(l) + ", eligible voters</td>" + rows.map(function (a) { var x = a.race_cvap[i]; return "<td>" + (x ? x[0].toFixed(1) + "% <small>&plusmn;" + x[1].toFixed(1) + "</small>" : "&ndash;") + "</td>"; }).join("") + "</tr>"; }).join("") +
+        METRICS.map(function (m) { return "<tr><td>" + m[1] + "</td>" + rows.map(function (a) { return "<td>" + cell(a, m[0]) + "</td>"; }).join("") + "</tr>"; }).join("") +
+        "</tbody></table>";
+      btn.addEventListener("click", function () {
+        tw.hidden = !tw.hidden; btn.textContent = tw.hidden ? "Show table" : "Hide table"; btn.setAttribute("aria-expanded", tw.hidden ? "false" : "true");
+      });
+    }).catch(function (e) { console.error("SAISD demographics:", e); box.innerHTML = ""; });
+  }
+  demographics();
 
   // ---- Campaign money: itemized contributions per candidate, by race and over time ----
   // Independent of the map. Data: saisd-finance.json (saisd_finance repo: export_web.py).
